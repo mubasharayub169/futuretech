@@ -1,6 +1,6 @@
 /* =========================================================
-   FUTURE TECHNOLOGIES — Interactions v7
-   Max Dynamic · Developer Playground
+   FUTURE TECHNOLOGIES — Interactions v8
+   Client-Friendly · Business-Focused Edition
    ========================================================= */
 (function () {
   'use strict';
@@ -173,7 +173,6 @@
     };
     requestAnimationFrame(ringLoop);
 
-    // Hover state on interactive elements
     const hoverables = 'a, button, .btn, .work-card, .service, .price-card, .stack-category, .step, .trust-item, input, [role="button"]';
     document.addEventListener('mouseover', (e) => {
       if (e.target.closest(hoverables)) document.body.classList.add('cursor-hover');
@@ -206,21 +205,23 @@
     });
   }
 
-  /* ---------- 9. LIVE TERMINAL TYPING ---------- */
+  /* ---------- 9. LIVE PROJECT PREVIEW (Client-Friendly Terminal) ---------- */
   const codeEl = document.querySelector('#liveCode code');
   if (codeEl) {
     const lines = [
-      { html: `<span class="c-key">import</span> <span class="c-brace">{</span> <span class="c-var">Database</span><span class="c-brace">,</span> <span class="c-var">Auth</span><span class="c-brace">,</span> <span class="c-var">Deploy</span> <span class="c-brace">}</span> <span class="c-key">from</span> <span class="c-str">'@futuretech/core'</span><span class="c-brace">;</span>` },
+      { html: `<span class="c-comment">// Live Project Preview</span>` },
       { html: `` },
-      { html: `<span class="c-key">const</span> <span class="c-var">app</span> <span class="c-op">=</span> <span class="c-fn">createApp</span><span class="c-brace">({</span>` },
-      { html: `  <span class="c-prop">client</span><span class="c-brace">:</span>   <span class="c-str">'your_business'</span><span class="c-brace">,</span>` },
-      { html: `  <span class="c-prop">stack</span><span class="c-brace">:</span>    <span class="c-brace">[</span><span class="c-str">'react'</span><span class="c-brace">,</span> <span class="c-str">'node'</span><span class="c-brace">,</span> <span class="c-str">'postgres'</span><span class="c-brace">],</span>` },
-      { html: `  <span class="c-prop">uptime</span><span class="c-brace">:</span>   <span class="c-str">'99.9%'</span><span class="c-brace">,</span>` },
-      { html: `  <span class="c-prop">delivery</span><span class="c-brace">:</span> <span class="c-str">'on-time'</span>` },
-      { html: `<span class="c-brace">});</span>` },
+      { html: `<span class="c-key">Client:</span>  <span class="c-str">City Clinic — Lahore</span>` },
+      { html: `<span class="c-key">Project:</span> <span class="c-str">Hospital Management System</span>` },
+      { html: `<span class="c-key">Status:</span>  <span class="c-fn">Running Smoothly ✓</span>` },
       { html: `` },
-      { html: `<span class="c-comment">// shipping your next project…</span>` },
-      { html: `<span class="c-key">await</span> <span class="c-var">app</span><span class="c-brace">.</span><span class="c-fn">deploy</span><span class="c-brace">(</span><span class="c-str">'production'</span><span class="c-brace">);</span>` }
+      { html: `<span class="c-key">Today's Activity:</span>` },
+      { html: `  <span class="c-var">Appointments:</span>  <span class="c-num">34</span>` },
+      { html: `  <span class="c-var">New Patients:</span>  <span class="c-num">12</span>` },
+      { html: `  <span class="c-var">Revenue:</span>       <span class="c-str">Rs. 185,400</span>` },
+      { html: `  <span class="c-var">Errors:</span>        <span class="c-fn">0</span>` },
+      { html: `` },
+      { html: `<span class="c-comment">// everything working as expected</span>` }
     ];
 
     let currentLine = 0;
@@ -236,7 +237,7 @@
           codeEl.innerHTML = '';
           currentLine = 0;
           setTimeout(typeLine, 400);
-        }, 4500);
+        }, 5000);
         return;
       }
       const lineHtml = lines[currentLine];
@@ -268,7 +269,7 @@
         } else {
           lineEl.style.clipPath = 'inset(0 0 0 0)';
           currentLine++;
-          setTimeout(typeLine, 110);
+          setTimeout(typeLine, 130);
         }
       };
       setTimeout(tick, 20);
@@ -276,7 +277,7 @@
     setTimeout(typeLine, 800);
   }
 
-  /* ---------- 10. LIVE CLOCK ---------- */
+  /* ---------- 10. LIVE CLOCK (No longer displayed but kept for compat) ---------- */
   const clock = document.getElementById('liveClock');
   if (clock) {
     const update = () => {
@@ -290,32 +291,28 @@
     setInterval(update, 1000);
   }
 
-  /* ---------- 11. LIVE LATENCY ---------- */
+  /* ---------- 11. STATUS INDICATOR (Simple swap for client view) ---------- */
   const ms = document.getElementById('liveMs');
   if (ms) {
+    const labels = ['Fast', 'Quick', 'Online', 'Active'];
+    let i = 0;
     setInterval(() => {
-      const val = Math.floor(Math.random() * 40) + 12;
-      ms.textContent = val + 'ms';
-    }, 2200);
+      i = (i + 1) % labels.length;
+      ms.textContent = labels[i];
+    }, 3500);
   }
 
-  /* ---------- 12. DEPLOY ID ---------- */
+  /* ---------- 12. DEPLOY ID (No longer needed but kept for compat) ---------- */
   const deploy = document.getElementById('deployId');
   if (deploy) {
-    const chars = '0123456789abcdef';
-    setInterval(() => {
-      let id = '#';
-      for (let i = 0; i < 7; i++) {
-        id += chars[Math.floor(Math.random() * chars.length)];
-      }
-      deploy.textContent = id;
-    }, 8000);
+    // Client-friendly: show a simple "Online" indicator instead of hash
+    deploy.textContent = 'Online';
   }
 
   /* ---------- 13. WORD ROTATE ---------- */
   const wordRotate = document.getElementById('wordRotate');
   if (wordRotate) {
-    const words = ['runs', 'powers', 'scales', 'grows'];
+    const words = ['grows', 'powers', 'scales', 'simplifies'];
     let idx = 0;
     wordRotate.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
     wordRotate.style.display = 'inline-block';
@@ -331,15 +328,11 @@
     }, 2800);
   }
 
-  /* ---------- 14. UPTIME TICKER ---------- */
+  /* ---------- 14. UPTIME (kept for compat) ---------- */
   const uptime = document.getElementById('uptime');
   if (uptime) {
-    const start = Date.now();
-    setInterval(() => {
-      const sec = (Date.now() - start) / 1000;
-      const pct = (99.98 + Math.sin(sec / 100) * 0.01).toFixed(2);
-      uptime.textContent = pct + '%';
-    }, 3000);
+    // Hidden on new layout but if still referenced, show plain value
+    uptime.textContent = '100%';
   }
 
   /* ---------- 15. SERVICE SPOTLIGHT ---------- */
@@ -399,7 +392,6 @@
   };
 
   document.addEventListener('keydown', (e) => {
-    // Ctrl/Cmd + K
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       if (cmdPalette && cmdPalette.classList.contains('open')) closeCmd();
@@ -426,8 +418,7 @@
   const confettiBtn = document.getElementById('confettiBtn');
   if (confettiBtn) {
     confettiBtn.addEventListener('click', (e) => {
-      // Just fire confetti; normal anchor behavior still scrolls to #contact
-      const colors = ['#10b981', '#34d399', '#6ee7b7', '#22d3ee', '#f59e0b'];
+      const colors = ['#3b82f6', '#60a5fa', '#93c5fd', '#06b6d4', '#22d3ee'];
       const rect = confettiBtn.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
@@ -468,7 +459,6 @@
     };
     update();
     setInterval(() => {
-      // Random drift, but tends upward slightly
       const drift = Math.floor(Math.random() * 5) - 2;
       count = Math.max(6, Math.min(45, count + drift + (Math.random() < 0.3 ? 1 : 0)));
       update();
@@ -483,12 +473,10 @@
     seq = seq.slice(-6);
     if (seq.join('') === 'future') {
       const flash = document.createElement('div');
-      flash.style.cssText = 'position:fixed;inset:0;background:radial-gradient(circle,rgba(34,211,238,0.35),transparent 70%);z-index:99998;pointer-events:none;opacity:0;transition:opacity 0.3s;';
+      flash.style.cssText = 'position:fixed;inset:0;background:radial-gradient(circle,rgba(59,130,246,0.35),transparent 70%);z-index:99998;pointer-events:none;opacity:0;transition:opacity 0.3s;';
       document.body.appendChild(flash);
       requestAnimationFrame(() => flash.style.opacity = '1');
       setTimeout(() => { flash.style.opacity = '0'; setTimeout(() => flash.remove(), 400); }, 500);
-      document.documentElement.style.setProperty('--accent', '#22d3ee');
-      setTimeout(() => document.documentElement.style.setProperty('--accent', '#10b981'), 3000);
       seq = [];
     }
   });
