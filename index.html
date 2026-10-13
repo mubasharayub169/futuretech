@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future Technologies — Software Studio for Growing Businesses</title>
+<meta name="description" content="Future Technologies is a Pakistan-based software studio building web apps, mobile apps, POS, pharmacy, mart, distribution and custom business software.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0a0b'/><text x='50' y='68' font-size='55' font-family='Inter' font-weight='800' fill='%2310b981' text-anchor='middle'>F</text></svg>">
+</head>
+<body>
+
+<!-- ==================== PRELOADER ==================== -->
+<div class="preloader" id="preloader">
+  <div class="preloader-inner">
+    <div class="preloader-logo">
+      <span>F</span><span>T</span>
+    </div>
+    <div class="preloader-log">
+      <div class="pl-line" data-line="0"><span class="pl-prompt">$</span> initializing future-technologies...</div>
+      <div class="pl-line" data-line="1"><span class="pl-prompt">$</span> loading ui components <span class="pl-dots">...</span></div>
+      <div class="pl-line" data-line="2"><span class="pl-prompt">$</span> connecting database <span class="pl-dots">...</span></div>
+      <div class="pl-line" data-line="3"><span class="pl-prompt">$</span> spawning dev environment <span class="pl-dots">...</span></div>
+      <div class="pl-line" data-line="4"><span class="pl-prompt pl-ok">✓</span> <span class="pl-ok">ready. launching studio.</span></div>
+    </div>
+    <div class="preloader-bar"><div class="preloader-fill"></div></div>
+  </div>
+</div>
+
+<!-- ==================== BACKGROUND LAYERS ==================== -->
+<div class="bg-orbs" aria-hidden="true">
+  <span class="orb orb-1"></span>
+  <span class="orb orb-2"></span>
+  <span class="orb orb-3"></span>
+</div>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-floating-icons" aria-hidden="true">
+  <span class="fi" style="--x:8%;  --y:15%; --d:0s;">  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></span>
+  <span class="fi" style="--x:88%; --y:22%; --d:1.5s;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2 L4 6 v6 c0 5 3.5 8 8 10 c4.5-2 8-5 8-10 V6 z"/></svg></span>
+  <span class="fi" style="--x:18%; --y:78%; --d:3s;">  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
+  <span class="fi" style="--x:82%; --y:80%; --d:2.2s;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+  <span class="fi" style="--x:50%; --y:45%; --d:4s;">  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 7 v10 M4 12 h6 M10 7 v10"/></svg></span>
+</div>
+<div class="bg-noise" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<!-- ==================== CMD PALETTE ==================== -->
+<div class="cmd-palette-hint" id="cmdHint" aria-hidden="true">
+  <kbd>⌘</kbd><kbd>K</kbd> <span>quick menu</span>
+</div>
+
+<div class="cmd-palette" id="cmdPalette" aria-hidden="true">
+  <div class="cmd-backdrop" data-close-cmd></div>
+  <div class="cmd-box" role="dialog" aria-modal="true">
+    <div class="cmd-search">
+      <span class="cmd-icon">⌘</span>
+      <input type="text" id="cmdInput" placeholder="Jump to section, action..." readonly>
+      <kbd class="cmd-esc">ESC</kbd>
+    </div>
+    <ul class="cmd-list" id="cmdList">
+      <li data-goto="#services"><span class="cmd-idx">01</span>Services <span class="cmd-tag">section</span></li>
+      <li data-goto="#stack"><span class="cmd-idx">02</span>Tech Stack <span class="cmd-tag">section</span></li>
+      <li data-goto="#work"><span class="cmd-idx">03</span>Recent Work <span class="cmd-tag">section</span></li>
+      <li data-goto="#process"><span class="cmd-idx">04</span>How We Ship <span class="cmd-tag">section</span></li>
+      <li data-goto="#pricing"><span class="cmd-idx">05</span>Pricing <span class="cmd-tag">section</span></li>
+      <li data-href="https://wa.me/923216167512"><span class="cmd-idx">→</span>WhatsApp Now <span class="cmd-tag accent">action</span></li>
+      <li data-href="mailto:info@futuretech.pk"><span class="cmd-idx">→</span>Send an Email <span class="cmd-tag accent">action</span></li>
+    </ul>
+    <div class="cmd-footer">
+      <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+      <span><kbd>↵</kbd> select</span>
+      <span><kbd>ESC</kbd> close</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== NAV ==================== -->
+<nav class="nav" id="nav">
+  <div class="nav-inner container">
+    <a href="#top" class="brand">
+      <span class="brand-mark">
+        FT
+        <span class="brand-pulse"></span>
+      </span>
+      <span class="brand-text">
+        Future <span>Technologies</span>
+        <small>$ v4.2.0 · stable</small>
+      </span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services" data-spy="services"><span class="nav-num">01</span>Services</a></li>
+      <li><a href="#stack" data-spy="stack"><span class="nav-num">02</span>Stack</a></li>
+      <li><a href="#work" data-spy="work"><span class="nav-num">03</span>Work</a></li>
+      <li><a href="#process" data-spy="process"><span class="nav-num">04</span>Process</a></li>
+      <li><a href="#pricing" data-spy="pricing"><span class="nav-num">05</span>Pricing</a></li>
+    </ul>
+
+    <a href="https://wa.me/923216167512" target="_blank" class="btn btn-sm nav-cta">
+      <span class="btn-dot"></span>
+      Start a project
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ==================== STATUS BAR ==================== -->
+<div class="status-bar">
+  <div class="container status-inner">
+    <span class="status-pill">
+      <span class="status-dot"></span>
+      All systems operational
+    </span>
+    <span class="status-sep">│</span>
+    <span class="status-meta">uptime <b id="uptime">99.98%</b></span>
+    <span class="status-sep">│</span>
+    <span class="status-meta">avg reply <b>&lt; 1h</b></span>
+    <span class="status-sep">│</span>
+    <span class="status-meta">deploy <b id="deployId">#a3f8c21</b></span>
+    <span class="status-sep">│</span>
+    <span class="status-meta"><b id="liveClock">--:--:--</b></span>
+  </div>
+</div>
+
+<!-- ==================== HERO ==================== -->
+<header class="hero" id="top">
+  <div class="container hero-grid">
+
+    <div class="hero-copy reveal">
+      <span class="eyebrow">
+        <span class="pulse"></span> Available for new projects
+        <span class="eyebrow-badge" id="liveBadge">LIVE</span>
+      </span>
+      <h1>
+        We build <em>software</em><br>
+        that <span class="gradient-word" id="wordRotate">runs</span> your business.
+      </h1>
+      <p class="hero-sub">
+        A software studio shipping websites, web apps, mobile apps and
+        custom business systems — for clinics, pharmacies, marts,
+        distributors and companies across Pakistan.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn" id="confettiBtn">
+          <span class="btn-dot"></span>
+          Get a free quote
+        </a>
+        <a href="#work" class="btn ghost">
+          <span class="mono">$</span> view our work <span class="arrow">→</span>
+        </a>
+      </div>
+      <div class="hero-trust">
+        <span class="trust-item-mono"><span class="dot-green"></span>api</span>
+        <span class="trust-item-mono"><span class="dot-green"></span>database</span>
+        <span class="trust-item-mono"><span class="dot-green"></span>mobile</span>
+        <span class="trust-item-mono"><span class="dot-green"></span>deploy</span>
+      </div>
+    </div>
+
+    <!-- Terminal with live typing -->
+    <div class="hero-visual reveal" data-delay="120">
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="term-dots">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <div class="term-title">
+            <span class="term-icon">◉</span> futuretech — ~/projects/hms-app
+          </div>
+          <div class="term-tabs">
+            <span class="term-tab active">main.js</span>
+            <span class="term-tab">api.ts</span>
+            <span class="term-tab">.env</span>
+          </div>
+        </div>
+        <div class="terminal-body">
+          <pre class="code" id="liveCode"><code></code><span class="c-cursor">▊</span></pre>
+        </div>
+        <div class="terminal-footer">
+          <div class="term-status">
+            <span class="status-item"><span class="status-dot-sm"></span> build passing</span>
+            <span class="status-item">commit: <b>a3f8c21</b></span>
+            <span class="status-item">branch: <b>main</b></span>
+            <span class="status-item term-ping"><span class="ping"></span><b id="liveMs">24ms</b></span>
+          </div>
+        </div>
+        <div class="terminal-glow"></div>
+        <div class="scanner"></div>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<!-- ==================== MARQUEE (Double row) ==================== -->
+<div class="marquee-wrap">
+  <div class="marquee marquee-top">
+    <div class="marquee-track">
+      <span class="mono-prefix">$</span><span>websites</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>web-apps</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>mobile-apps</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>pos-systems</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>pharmacy-software</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>mart-software</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>distribution-systems</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>hospital-management</span><span class="sep">·</span>
+
+      <span class="mono-prefix">$</span><span>websites</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>web-apps</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>mobile-apps</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>pos-systems</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>pharmacy-software</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>mart-software</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>distribution-systems</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>hospital-management</span><span class="sep">·</span>
+    </div>
+  </div>
+
+  <div class="marquee marquee-bottom">
+    <div class="marquee-track marquee-reverse">
+      <span class="mono-prefix">$</span><span>react</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>node.js</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>postgresql</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>flutter</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>aws</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>docker</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>laravel</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>firebase</span><span class="sep">·</span>
+
+      <span class="mono-prefix">$</span><span>react</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>node.js</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>postgresql</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>flutter</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>aws</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>docker</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>laravel</span><span class="sep">·</span>
+      <span class="mono-prefix">$</span><span>firebase</span><span class="sep">·</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== STATS ==================== -->
+<section class="stats">
+  <div class="container stats-grid">
+    <div class="stat reveal">
+      <b><span data-count="50">0</span>+</b>
+      <span>projects_shipped</span>
+      <div class="stat-bar"><i style="--w:92%"></i></div>
+    </div>
+    <div class="stat reveal" data-delay="80">
+      <b><span data-count="40">0</span>+</b>
+      <span>happy_clients</span>
+      <div class="stat-bar"><i style="--w:84%"></i></div>
+    </div>
+    <div class="stat reveal" data-delay="160">
+      <b>99.9<span>%</span></b>
+      <span>uptime_maintained</span>
+      <div class="stat-bar"><i style="--w:99%"></i></div>
+    </div>
+    <div class="stat reveal" data-delay="240">
+      <b>&lt;&nbsp;1<span>h</span></b>
+      <span>avg_response</span>
+      <div class="stat-bar"><i style="--w:96%"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SERVICES ==================== -->
+<section class="section" id="services">
+  <div class="container">
+    <header class="section-head reveal">
+      <span class="section-num">$ ls ./services</span>
+      <h2>Software for every business.</h2>
+      <p class="section-sub">From a single landing page to a full distribution management system — one team, end to end. If your business runs on paperwork, spreadsheets or WhatsApp orders, we can build software for it.</p>
+    </header>
+
+    <div class="services-grid">
+
+      <article class="service reveal">
+        <div class="service-head">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>
+            </svg>
+          </div>
+          <span class="service-id">svc_001</span>
+        </div>
+        <h3>Websites & Online Stores</h3>
+        <p>Fast, modern, conversion-focused websites and e-commerce stores built for growing brands.</p>
+        <ul>
+          <li>Business & portfolio websites</li>
+          <li>E-commerce & checkout</li>
+          <li>WhatsApp & payment integration</li>
+        </ul>
+      </article>
+
+      <article class="service reveal" data-delay="80">
+        <div class="service-head">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+          <span class="service-id">svc_002</span>
+        </div>
+        <h3>Business & POS Software</h3>
+        <p>Point-of-sale, billing and inventory software that runs on any PC, tablet or touchscreen.</p>
+        <ul>
+          <li>POS & billing systems</li>
+          <li>Mart & retail software</li>
+          <li>Pharmacy & medical store software</li>
+          <li>Restaurant & bakery software</li>
+        </ul>
+      </article>
+
+      <article class="service reveal" data-delay="160">
+        <div class="service-head">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+              <line x1="12" y1="22.08" x2="12" y2="12"/>
+            </svg>
+          </div>
+          <span class="service-id">svc_003</span>
+        </div>
+        <h3>Distribution & Wholesale</h3>
+        <p>For distributors, wholesalers and traders — full control over stock, orders, routes and payments.</p>
+        <ul>
+          <li>Distribution Management System</li>
+          <li>Wholesaler inventory & booking</li>
+          <li>Ledger & payment tracking</li>
+          <li>Multi-user & multi-warehouse</li>
+        </ul>
+      </article>
+
+      <article class="service reveal">
+        <div class="service-head">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <span class="service-id">svc_004</span>
+        </div>
+        <h3>Healthcare Systems</h3>
+        <p>Software for clinics, hospitals and consultants — designed around real clinical workflows.</p>
+        <ul>
+          <li>Hospital Management System</li>
+          <li>Pharmacy management software</li>
+          <li>Patient records & appointments</li>
+          <li>Doctor–Patient consultation app</li>
+        </ul>
+      </article>
+
+      <article class="service reveal" data-delay="80">
+        <div class="service-head">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="2" width="12" height="20" rx="2"/>
+              <line x1="11" y1="18" x2="13" y2="18"/>
+            </svg>
+          </div>
+          <span class="service-id">svc_005</span>
+        </div>
+        <h3>Mobile & Business Apps</h3>
+        <p>Android apps for teams, customers and field staff — with offline support where it matters.</p>
+        <ul>
+          <li>Order-taking & delivery apps</li>
+          <li>Salesman & route apps</li>
+          <li>Customer & consultant apps</li>
+          <li>Field-staff apps</li>
+        </ul>
+      </article>
+
+      <article class="service reveal" data-delay="160">
+        <div class="service-head">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <span class="service-id">svc_006</span>
+        </div>
+        <h3>Custom Software</h3>
+        <p>School, hostel, gym, hotel, salon, factory — if your business has a workflow, we can build software for it.</p>
+        <ul>
+          <li>School & academy management</li>
+          <li>Hotel, restaurant & salon systems</li>
+          <li>Automations, bots & integrations</li>
+          <li>Anything custom</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TECH STACK ==================== -->
+<section class="section stack-section" id="stack">
+  <div class="container">
+    <header class="section-head reveal">
+      <span class="section-num">$ cat stack.json</span>
+      <h2>Built with the right tools.</h2>
+      <p class="section-sub">We pick technologies based on your project — not the other way around. Here's what we work with most.</p>
+    </header>
+
+    <div class="stack-grid">
+      <div class="stack-category reveal">
+        <h4><span class="stack-prefix">▸</span> frontend</h4>
+        <div class="stack-items">
+          <span class="stack-badge">React</span>
+          <span class="stack-badge">Next.js</span>
+          <span class="stack-badge">Flutter</span>
+          <span class="stack-badge">TailwindCSS</span>
+        </div>
+      </div>
+
+      <div class="stack-category reveal" data-delay="80">
+        <h4><span class="stack-prefix">▸</span> backend</h4>
+        <div class="stack-items">
+          <span class="stack-badge">Node.js</span>
+          <span class="stack-badge">Python</span>
+          <span class="stack-badge">Laravel</span>
+          <span class="stack-badge">REST APIs</span>
+        </div>
+      </div>
+
+      <div class="stack-category reveal" data-delay="160">
+        <h4><span class="stack-prefix">▸</span> databases</h4>
+        <div class="stack-items">
+          <span class="stack-badge">PostgreSQL</span>
+          <span class="stack-badge">MySQL</span>
+          <span class="stack-badge">MongoDB</span>
+          <span class="stack-badge">Firebase</span>
+        </div>
+      </div>
+
+      <div class="stack-category reveal" data-delay="240">
+        <h4><span class="stack-prefix">▸</span> cloud & devops</h4>
+        <div class="stack-items">
+          <span class="stack-badge">AWS</span>
+          <span class="stack-badge">DigitalOcean</span>
+          <span class="stack-badge">Docker</span>
+          <span class="stack-badge">Git</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== WORK ==================== -->
+<section class="section" id="work">
+  <div class="container">
+    <header class="section-head reveal">
+      <span class="section-num">$ git log --projects</span>
+      <h2>Software we've built.</h2>
+      <p class="section-sub">A snapshot of systems we've shipped for businesses across Pakistan. Full demos available on request.</p>
+    </header>
+
+    <div class="work-grid">
+
+      <a href="https://wa.me/923216167512?text=Demo%20request%3A%20Distribution%20Management%20System" target="_blank" class="work-card reveal">
+        <div class="work-preview" data-preview="dashboard">
+          <span class="wp-dot" style="background:var(--red)"></span>
+          <span class="wp-dot" style="background:var(--gold)"></span>
+          <span class="wp-dot" style="background:var(--green)"></span>
+          <div class="wp-chart">
+            <i style="--h:40%"></i><i style="--h:62%"></i><i style="--h:48%"></i>
+            <i style="--h:78%"></i><i style="--h:66%"></i><i style="--h:88%"></i>
+          </div>
+        </div>
+        <div class="work-head">
+          <div class="work-tag">Distribution</div>
+          <div class="work-year">2025</div>
+        </div>
+        <h3>Distribution Management System</h3>
+        <p>Complete control over stock, orders, routes, salesmen, ledger and payments for distributors.</p>
+        <div class="work-stack">
+          <span>React</span><span>Node.js</span><span>PostgreSQL</span>
+        </div>
+        <span class="work-link"><span class="mono">$</span> request_demo <span class="arrow">→</span></span>
+      </a>
+
+      <a href="https://wa.me/923216167512?text=Demo%20request%3A%20Pharmacy%20Software" target="_blank" class="work-card reveal" data-delay="80">
+        <div class="work-preview" data-preview="list">
+          <span class="wp-dot" style="background:var(--red)"></span>
+          <span class="wp-dot" style="background:var(--gold)"></span>
+          <span class="wp-dot" style="background:var(--green)"></span>
+          <div class="wp-list">
+            <i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+        <div class="work-head">
+          <div class="work-tag">Pharmacy</div>
+          <div class="work-year">2025</div>
+        </div>
+        <h3>Pharmacy Software</h3>
+        <p>Billing, batch & expiry tracking, stock alerts and supplier ledger for medical stores.</p>
+        <div class="work-stack">
+          <span>Next.js</span><span>MySQL</span><span>AWS</span>
+        </div>
+        <span class="work-link"><span class="mono">$</span> request_demo <span class="arrow">→</span></span>
+      </a>
+
+      <a href="https://wa.me/923216167512?text=Demo%20request%3A%20Mart%20Software" target="_blank" class="work-card reveal" data-delay="160">
+        <div class="work-preview" data-preview="grid">
+          <span class="wp-dot" style="background:var(--red)"></span>
+          <span class="wp-dot" style="background:var(--gold)"></span>
+          <span class="wp-dot" style="background:var(--green)"></span>
+          <div class="wp-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="work-head">
+          <div class="work-tag">Retail</div>
+          <div class="work-year">2025</div>
+        </div>
+        <h3>Mart / Supermarket Software</h3>
+        <p>Fast barcode billing, product management, daily sales reports and multi-counter support.</p>
+        <div class="work-stack">
+          <span>React</span><span>Python</span><span>PostgreSQL</span>
+        </div>
+        <span class="work-link"><span class="mono">$</span> request_demo <span class="arrow">→</span></span>
+      </a>
+
+      <a href="https://wa.me/923216167512?text=Demo%20request%3A%20Hospital%20Management%20System" target="_blank" class="work-card reveal">
+        <div class="work-preview" data-preview="dashboard">
+          <span class="wp-dot" style="background:var(--red)"></span>
+          <span class="wp-dot" style="background:var(--gold)"></span>
+          <span class="wp-dot" style="background:var(--green)"></span>
+          <div class="wp-chart">
+            <i style="--h:55%"></i><i style="--h:72%"></i><i style="--h:38%"></i>
+            <i style="--h:88%"></i><i style="--h:46%"></i><i style="--h:70%"></i>
+          </div>
+        </div>
+        <div class="work-head">
+          <div class="work-tag">Healthcare</div>
+          <div class="work-year">2024</div>
+        </div>
+        <h3>Hospital Management System</h3>
+        <p>Patient records, appointments, billing and doctor dashboards for multi-doctor clinics.</p>
+        <div class="work-stack">
+          <span>Laravel</span><span>MySQL</span><span>Docker</span>
+        </div>
+        <span class="work-link"><span class="mono">$</span> request_demo <span class="arrow">→</span></span>
+      </a>
+
+      <a href="https://wa.me/923216167512?text=Demo%20request%3A%20Wholesaler%20Inventory" target="_blank" class="work-card reveal" data-delay="80">
+        <div class="work-preview" data-preview="list">
+          <span class="wp-dot" style="background:var(--red)"></span>
+          <span class="wp-dot" style="background:var(--gold)"></span>
+          <span class="wp-dot" style="background:var(--green)"></span>
+          <div class="wp-list"><i></i><i></i><i></i></div>
+        </div>
+        <div class="work-head">
+          <div class="work-tag">Wholesale</div>
+          <div class="work-year">2024</div>
+        </div>
+        <h3>Wholesaler Inventory & Booking</h3>
+        <p>Stock tracking, order booking and payment ledger built for a busy wholesale business.</p>
+        <div class="work-stack">
+          <span>Flutter</span><span>Node.js</span><span>MongoDB</span>
+        </div>
+        <span class="work-link"><span class="mono">$</span> request_demo <span class="arrow">→</span></span>
+      </a>
+
+      <a href="https://wa.me/923216167512?text=Demo%20request%3A%20POS%20System" target="_blank" class="work-card reveal" data-delay="160">
+        <div class="work-preview" data-preview="pos">
+          <span class="wp-dot" style="background:var(--red)"></span>
+          <span class="wp-dot" style="background:var(--gold)"></span>
+          <span class="wp-dot" style="background:var(--green)"></span>
+          <div class="wp-pos"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="work-head">
+          <div class="work-tag">POS</div>
+          <div class="work-year">2024</div>
+        </div>
+        <h3>POS System for Retail</h3>
+        <p>Billing, product management and daily sales reports — running on any tablet or PC.</p>
+        <div class="work-stack">
+          <span>React</span><span>Node.js</span><span>Firebase</span>
+        </div>
+        <span class="work-link"><span class="mono">$</span> request_demo <span class="arrow">→</span></span>
+      </a>
+
+      <a href="https://wa.me/923216167512?text=Demo%20request%3A%20Consultant-Patient%20App" target="_blank" class="work-card reveal">
+        <div class="work-preview" data-preview="mobile">
+          <span class="wp-dot" style="background:var(--red)"></span>
+          <span class="wp-dot" style="background:var(--gold)"></span>
+          <span class="wp-dot" style="background:var(--green)"></span>
+          <div class="wp-mobile"><i></i></div>
+        </div>
+        <div class="work-head">
+          <div class="work-tag">Consulting</div>
+          <div class="work-year">2024</div>
+        </div>
+        <h3>Consultant–Patient App</h3>
+        <p>Online appointment booking and consultation management for a specialist practice.</p>
+        <div class="work-stack">
+          <span>Flutter</span><span>Firebase</span>
+        </div>
+        <span class="work-link"><span class="mono">$</span> request_demo <span class="arrow">→</span></span>
+      </a>
+
+      <a href="https://wa.me/923216167512?text=Demo%20request%3A%20E-commerce%20Store" target="_blank" class="work-card reveal" data-delay="80">
+        <div class="work-preview" data-preview="grid">
+          <span class="wp-dot" style="background:var(--red)"></span>
+          <span class="wp-dot" style="background:var(--gold)"></span>
+          <span class="wp-dot" style="background:var(--green)"></span>
+          <div class="wp-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="work-head">
+          <div class="work-tag">E-commerce</div>
+          <div class="work-year">2024</div>
+        </div>
+        <h3>E-commerce Store</h3>
+        <p>Full online store with cart, checkout, and an admin panel the owner actually enjoys using.</p>
+        <div class="work-stack">
+          <span>Next.js</span><span>Stripe</span><span>PostgreSQL</span>
+        </div>
+        <span class="work-link"><span class="mono">$</span> request_demo <span class="arrow">→</span></span>
+      </a>
+
+      <a href="https://wa.me/923216167512?text=Demo%20request%3A%20Business%20Website" target="_blank" class="work-card reveal" data-delay="160">
+        <div class="work-preview" data-preview="dashboard">
+          <span class="wp-dot" style="background:var(--red)"></span>
+          <span class="wp-dot" style="background:var(--gold)"></span>
+          <span class="wp-dot" style="background:var(--green)"></span>
+          <div class="wp-chart">
+            <i style="--h:60%"></i><i style="--h:80%"></i><i style="--h:44%"></i>
+            <i style="--h:72%"></i><i style="--h:56%"></i><i style="--h:90%"></i>
+          </div>
+        </div>
+        <div class="work-head">
+          <div class="work-tag">Website</div>
+          <div class="work-year">2024</div>
+        </div>
+        <h3>Business Website</h3>
+        <p>Modern responsive website for a local company, optimised for speed and search.</p>
+        <div class="work-stack">
+          <span>Next.js</span><span>TailwindCSS</span>
+        </div>
+        <span class="work-link"><span class="mono">$</span> request_demo <span class="arrow">→</span></span>
+      </a>
+
+    </div>
+
+    <p class="work-note reveal">
+      <span class="mono">$</span> grep -r "your_business_type" ./projects → <b>match found: yes.</b> We build custom software for any business type — just tell us your workflow.
+    </p>
+  </div>
+</section>
+
+<!-- ==================== PROCESS ==================== -->
+<section class="section" id="process">
+  <div class="container">
+    <header class="section-head reveal">
+      <span class="section-num">$ ./run pipeline.sh</span>
+      <h2>How we ship.</h2>
+      <p class="section-sub">Simple, transparent, tracked. You always know what's happening.</p>
+    </header>
+
+    <div class="process-grid">
+
+      <div class="step reveal">
+        <span class="step-num">step_01</span>
+        <h4>Requirement</h4>
+        <p>You tell us the workflow, budget and deadline. Five minutes on WhatsApp is usually enough.</p>
+        <div class="step-meta">
+          <span class="step-cmd">$ gather-requirements</span>
+          <span class="step-time">~ 30 min</span>
+        </div>
+      </div>
+
+      <div class="step reveal" data-delay="80">
+        <span class="step-num">step_02</span>
+        <h4>Proposal & scope</h4>
+        <p>Clear scope, timeline and fixed price. 50% advance to start — no hidden charges.</p>
+        <div class="step-meta">
+          <span class="step-cmd">$ scope-project --fixed</span>
+          <span class="step-time">~ 1 day</span>
+        </div>
+      </div>
+
+      <div class="step reveal" data-delay="160">
+        <span class="step-num">step_03</span>
+        <h4>Build & preview</h4>
+        <p>Live preview link, progress updates every 2–3 days, your feedback baked into each sprint.</p>
+        <div class="step-meta">
+          <span class="step-cmd">$ git push origin main</span>
+          <span class="step-time">2–4 weeks</span>
+        </div>
+      </div>
+
+      <div class="step reveal" data-delay="240">
+        <span class="step-num">step_04</span>
+        <h4>Ship & support</h4>
+        <p>Live deployment, full files, 14 days of free post-launch support. We don't disappear.</p>
+        <div class="step-meta">
+          <span class="step-cmd">$ deploy --prod</span>
+          <span class="step-time">+14 days</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TRUST BAR ==================== -->
+<section class="trust-bar">
+  <div class="container trust-grid">
+    <div class="trust-item reveal">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div>
+        <b>SSL Secured</b>
+        <span>every deployment</span>
+      </div>
+    </div>
+    <div class="trust-item reveal" data-delay="80">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="5" rx="9" ry="3"/>
+          <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+          <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>
+        </svg>
+      </div>
+      <div>
+        <b>Daily Backups</b>
+        <span>your data, safe</span>
+      </div>
+    </div>
+    <div class="trust-item reveal" data-delay="160">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+      <div>
+        <b>On-Time Delivery</b>
+        <span>fixed timelines</span>
+      </div>
+    </div>
+    <div class="trust-item reveal" data-delay="240">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </div>
+      <div>
+        <b>14-Day Support</b>
+        <span>post-launch, free</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PRICING ==================== -->
+<section class="section" id="pricing">
+  <div class="container">
+    <header class="section-head reveal">
+      <span class="section-num">$ cat pricing.plans</span>
+      <h2>Transparent packages.</h2>
+      <p class="section-sub">Fixed prices for common scopes. Custom quotes for anything more ambitious.</p>
+    </header>
+
+    <div class="pricing-grid">
+
+      <div class="price-card reveal">
+        <div class="price-head">
+          <span class="price-name">Starter</span>
+          <span class="price-desc">// small businesses going online</span>
+        </div>
+        <div class="price-amount"><span>Rs.</span>15,000</div>
+        <ul class="price-list">
+          <li>1–3 page website</li>
+          <li>Mobile responsive</li>
+          <li>Contact form + WhatsApp</li>
+          <li>Delivery in 3–4 days</li>
+        </ul>
+        <a href="https://wa.me/923216167512?text=Hi%2C%20I%27m%20interested%20in%20the%20Starter%20package." target="_blank" class="btn ghost full">
+          <span class="mono">$</span> get_started
+        </a>
+      </div>
+
+      <div class="price-card featured reveal" data-delay="80">
+        <div class="featured-badge">Most popular</div>
+        <div class="price-head">
+          <span class="price-name">Business</span>
+          <span class="price-desc">// online store or multi-page site</span>
+        </div>
+        <div class="price-amount"><span>Rs.</span>45,000</div>
+        <ul class="price-list">
+          <li>Up to 8 pages / full store</li>
+          <li>Admin panel</li>
+          <li>Payment & cart setup</li>
+          <li>SEO basics + training</li>
+          <li>Delivery in 7–10 days</li>
+        </ul>
+        <a href="https://wa.me/923216167512?text=Hi%2C%20I%27m%20interested%20in%20the%20Business%20package." target="_blank" class="btn full">
+          <span class="btn-dot"></span>
+          get_started
+        </a>
+      </div>
+
+      <div class="price-card reveal" data-delay="160">
+        <div class="price-head">
+          <span class="price-name">Custom</span>
+          <span class="price-desc">// POS, Pharmacy, Mart, HMS</span>
+        </div>
+        <div class="price-amount"><span>From Rs.</span>1,00,000</div>
+        <ul class="price-list">
+          <li>Custom-built for your workflow</li>
+          <li>Multi-user & roles</li>
+          <li>Reports & dashboards</li>
+          <li>Mobile app option</li>
+          <li>Delivery in 2–6 weeks</li>
+        </ul>
+        <a href="https://wa.me/923216167512?text=Hi%2C%20I%27d%20like%20a%20custom%20quote." target="_blank" class="btn ghost full">
+          <span class="mono">$</span> request_quote
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CTA ==================== -->
+<section class="cta">
+  <div class="container cta-inner reveal">
+    <span class="cta-eyebrow">$ ./connect.sh</span>
+    <h2>Have a project in mind?</h2>
+    <p>Tell us what you need. We usually reply on WhatsApp within an hour.</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/923216167512?text=Assalam%20o%20Alaikum%2C%20mujhe%20apne%20business%20ke%20liye%20software%20banwana%20hai." target="_blank" class="btn">
+        <span class="btn-dot"></span>
+        WhatsApp 0321-6167512
+      </a>
+      <a href="https://wa.me/923056924169" target="_blank" class="btn ghost">
+        <span class="mono">$</span> WhatsApp 0305-6924169
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer" id="contact">
+  <div class="container footer-grid">
+
+    <div class="footer-brand">
+      <div class="brand">
+        <span class="brand-mark">
+          FT
+          <span class="brand-pulse"></span>
+        </span>
+        <span class="brand-text">
+          Future <span>Technologies</span>
+          <small>$ v4.2.0 · stable</small>
+        </span>
+      </div>
+      <p class="footer-tag">
+        <span class="mono">$</span> A software studio building websites, apps and custom business systems.<br>
+        Built in Pakistan · Serving clients worldwide.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h5>// services</h5>
+      <a href="#services">Websites & Stores</a>
+      <a href="#services">Web Apps & POS</a>
+      <a href="#services">Pharmacy & Mart</a>
+      <a href="#services">Distribution Systems</a>
+      <a href="#services">Healthcare Systems</a>
+    </div>
+
+    <div class="footer-col">
+      <h5>// company</h5>
+      <a href="#work">Our Work</a>
+      <a href="#process">Process</a>
+      <a href="#stack">Tech Stack</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="footer-col">
+      <h5>// contact</h5>
+      <a href="https://wa.me/923216167512" target="_blank">📱 0321-6167512</a>
+      <a href="https://wa.me/923056924169" target="_blank">📱 0305-6924169</a>
+      <a href="mailto:info@futuretech.pk">✉️ info@futuretech.pk</a>
+      <p style="color:var(--text-3); font-size:0.82rem; margin-top:12px; line-height:1.7; font-family:var(--font-mono);">
+        Mon–Sat · 10:00 – 21:00 PKT
+      </p>
+    </div>
+
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© 2026 Future Technologies. All rights reserved.</span>
+    <span class="footer-note">
+      <span class="status-dot"></span> systems_online · build_passing
+    </span>
+  </div>
+</footer>
+
+<!-- ==================== FLOATING ELEMENTS ==================== -->
+<a href="https://wa.me/923216167512?text=Assalam%20o%20Alaikum%2C%20mujhe%20apne%20business%20ke%20liye%20software%20banwana%20hai."
+   class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+  <span class="wa-pulse"></span>
+  <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+
+<!-- Back to top with circular progress -->
+<button class="back-top" id="backTop" aria-label="Back to top">
+  <svg viewBox="0 0 36 36" class="bt-ring">
+    <path d="M18 2 a16 16 0 0 1 0 32 a16 16 0 0 1 0 -32" 
+          fill="none" stroke="var(--border-2)" stroke-width="2"/>
+    <path d="M18 2 a16 16 0 0 1 0 32 a16 16 0 0 1 0 -32" 
+          fill="none" stroke="var(--accent)" stroke-width="2" id="btProgress"
+          stroke-dasharray="100.53" stroke-dashoffset="100.53"/>
+  </svg>
+  <span class="bt-icon">↑</span>
+</button>
+
+<!-- Live visitor counter -->
+<div class="visitor-counter" id="visitorCounter">
+  <span class="vc-dot"></span>
+  <span class="vc-num" id="vcNum">0</span>
+  <span class="vc-label">visitors online</span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
