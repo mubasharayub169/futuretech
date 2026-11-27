@@ -6,84 +6,15 @@
 <title>Future Technologies — Software Company for Growing Businesses</title>
 <meta name="description" content="Future Technologies builds websites, mobile apps, POS, pharmacy, mart, distribution and custom business software for clinics, shops and companies across Pakistan.">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0e1a'/><text x='50' y='68' font-size='55' font-family='Inter' font-weight='800' fill='%233b82f6' text-anchor='middle'>F</text></svg>">
 </head>
 <body>
 
-<!-- ==================== PRELOADER ==================== -->
-<div class="preloader" id="preloader">
-  <div class="preloader-inner">
-    <div class="preloader-logo">
-      <span>F</span><span>T</span>
-    </div>
-    <div class="preloader-log">
-      <div class="pl-line" data-line="0"><span class="pl-prompt">$</span> initializing future-technologies...</div>
-      <div class="pl-line" data-line="1"><span class="pl-prompt">$</span> loading ui components <span class="pl-dots">...</span></div>
-      <div class="pl-line" data-line="2"><span class="pl-prompt">$</span> connecting database <span class="pl-dots">...</span></div>
-      <div class="pl-line" data-line="3"><span class="pl-prompt">$</span> spawning dev environment <span class="pl-dots">...</span></div>
-      <div class="pl-line" data-line="4"><span class="pl-prompt pl-ok">✓</span> <span class="pl-ok">ready. launching studio.</span></div>
-    </div>
-    <div class="preloader-bar"><div class="preloader-fill"></div></div>
-  </div>
-</div>
-
-<!-- ==================== BACKGROUND LAYERS ==================== -->
-<div class="bg-orbs" aria-hidden="true">
-  <span class="orb orb-1"></span>
-  <span class="orb orb-2"></span>
-  <span class="orb orb-3"></span>
-</div>
-<div class="bg-grid" aria-hidden="true"></div>
-<div class="bg-floating-icons" aria-hidden="true">
-  <span class="fi" style="--x:8%;  --y:15%; --d:0s;">  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></span>
-  <span class="fi" style="--x:88%; --y:22%; --d:1.5s;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2 L4 6 v6 c0 5 3.5 8 8 10 c4.5-2 8-5 8-10 V6 z"/></svg></span>
-  <span class="fi" style="--x:18%; --y:78%; --d:3s;">  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
-  <span class="fi" style="--x:82%; --y:80%; --d:2.2s;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-  <span class="fi" style="--x:50%; --y:45%; --d:4s;">  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 7 v10 M4 12 h6 M10 7 v10"/></svg></span>
-</div>
-<div class="bg-noise" aria-hidden="true"></div>
-<div class="cursor-dot" aria-hidden="true"></div>
-<div class="cursor-ring" aria-hidden="true"></div>
-<div class="scroll-progress" aria-hidden="true"></div>
-
-<!-- ==================== CMD PALETTE ==================== -->
-<div class="cmd-palette-hint" id="cmdHint" aria-hidden="true">
-  <kbd>⌘</kbd><kbd>K</kbd> <span>quick menu</span>
-</div>
-
-<div class="cmd-palette" id="cmdPalette" aria-hidden="true">
-  <div class="cmd-backdrop" data-close-cmd></div>
-  <div class="cmd-box" role="dialog" aria-modal="true">
-    <div class="cmd-search">
-      <span class="cmd-icon">⌘</span>
-      <input type="text" id="cmdInput" placeholder="Jump to section, action..." readonly>
-      <kbd class="cmd-esc">ESC</kbd>
-    </div>
-    <ul class="cmd-list" id="cmdList">
-      <li data-goto="#services"><span class="cmd-idx">01</span>Our Services <span class="cmd-tag">section</span></li>
-      <li data-goto="#stack"><span class="cmd-idx">02</span>Technologies <span class="cmd-tag">section</span></li>
-      <li data-goto="#work"><span class="cmd-idx">03</span>Our Work <span class="cmd-tag">section</span></li>
-      <li data-goto="#process"><span class="cmd-idx">04</span>How We Work <span class="cmd-tag">section</span></li>
-      <li data-goto="#pricing"><span class="cmd-idx">05</span>Pricing <span class="cmd-tag">section</span></li>
-      <li data-href="https://wa.me/923216167512"><span class="cmd-idx">→</span>Chat on WhatsApp <span class="cmd-tag accent">action</span></li>
-      <li data-href="mailto:info@futuretech.pk"><span class="cmd-idx">→</span>Send an Email <span class="cmd-tag accent">action</span></li>
-    </ul>
-    <div class="cmd-footer">
-      <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
-      <span><kbd>↵</kbd> select</span>
-      <span><kbd>ESC</kbd> close</span>
-    </div>
-  </div>
-</div>
-
 <!-- ==================== NAV ==================== -->
 <nav class="nav" id="nav">
   <div class="nav-inner container">
-    <a href="#top" class="brand">
+    <a href="index.html" class="brand">
       <span class="brand-mark">
         FT
         <span class="brand-pulse"></span>
@@ -95,14 +26,13 @@
     </a>
 
     <ul class="nav-links" id="navLinks">
-      <li><a href="#services" data-spy="services"><span class="nav-num">01</span>Services</a></li>
-      <li><a href="#stack" data-spy="stack"><span class="nav-num">02</span>Technologies</a></li>
-      <li><a href="#work" data-spy="work"><span class="nav-num">03</span>Our Work</a></li>
-      <li><a href="#process" data-spy="process"><span class="nav-num">04</span>Process</a></li>
-      <li><a href="#pricing" data-spy="pricing"><span class="nav-num">05</span>Pricing</a></li>
+      <li><a href="index.html" class="active"><span class="nav-num">00</span>Home</a></li>
+      <li><a href="services.html"><span class="nav-num">01</span>Services</a></li>
+      <li><a href="projects.html"><span class="nav-num">02</span>Our Work</a></li>
+      <li><a href="pricing.html"><span class="nav-num">03</span>Pricing</a></li>
     </ul>
 
-    <a href="https://wa.me/923216167512" target="_blank" class="btn btn-sm nav-cta">
+    <a href="contact.html" class="btn btn-sm nav-cta">
       <span class="btn-dot"></span>
       Get a Free Quote
     </a>
@@ -136,23 +66,22 @@
     <div class="hero-copy reveal">
       <span class="eyebrow">
         <span class="pulse"></span> Trusted by 40+ Pakistani businesses
-        <span class="eyebrow-badge" id="liveBadge">NEW</span>
+        <span class="eyebrow-badge">ENGINEERING</span>
       </span>
       <h1>
-        We build <em>software</em><br>
-        that grows your business.
+        We build software<br>
+        from <em>idea to launch.</em>
       </h1>
       <p class="hero-sub">
-        Whether you run a clinic, a pharmacy, a mart, a wholesale business,
-        or a consultancy — we build the software that saves you time,
-        reduces errors, and helps you earn more.
+        Custom web apps, dashboards and business tools — designed, engineered
+        and shipped around the way your team works.
       </p>
       <div class="hero-actions">
-        <a href="#contact" class="btn" id="confettiBtn">
+        <a href="contact.html" class="btn">
           <span class="btn-dot"></span>
           Get a Free Quote
         </a>
-        <a href="#work" class="btn ghost">
+        <a href="projects.html" class="btn ghost">
           See Our Work <span class="arrow">→</span>
         </a>
       </div>
@@ -160,6 +89,10 @@
         <span class="trust-item-mono"><span class="dot-green"></span>No advance for quotes</span>
         <span class="trust-item-mono"><span class="dot-green"></span>Fixed price</span>
         <span class="trust-item-mono"><span class="dot-green"></span>On-time delivery</span>
+      </div>
+      <div class="hero-tech" aria-label="Technology stack">
+        <span class="hero-tech-label">// built with</span>
+        <span>React</span><span>Node.js</span><span>PostgreSQL</span><span>Cloud</span>
       </div>
     </div>
 
@@ -171,23 +104,29 @@
             <span class="dot"></span><span class="dot"></span><span class="dot"></span>
           </div>
           <div class="term-title">
-            <span class="term-icon">◉</span> Future Technologies — Live Project Preview
+            <span class="term-icon">&lt;/&gt;</span> <span id="termTitle">Example build · clinic app</span>
           </div>
-          <div class="term-tabs">
-            <span class="term-tab active">dashboard</span>
-            <span class="term-tab">orders</span>
-            <span class="term-tab">reports</span>
+          <div class="term-tabs" role="tablist" aria-label="Project code examples">
+            <button class="term-tab active" id="code-tab-clinic" type="button" role="tab" aria-controls="liveCode" aria-selected="true" tabindex="0" data-code-tab="clinic">clinic.ts</button>
+            <button class="term-tab" id="code-tab-orders" type="button" role="tab" aria-controls="liveCode" aria-selected="false" tabindex="-1" data-code-tab="orders">orders.ts</button>
+            <button class="term-tab" id="code-tab-api" type="button" role="tab" aria-controls="liveCode" aria-selected="false" tabindex="-1" data-code-tab="api">api.ts</button>
           </div>
         </div>
         <div class="terminal-body">
-          <pre class="code" id="liveCode"><code></code><span class="c-cursor">▊</span></pre>
+          <pre class="code" id="liveCode" role="tabpanel" aria-labelledby="code-tab-clinic" tabindex="0"><code><span class="c-comment">// src/clinic/appointments.ts</span>
+<span class="c-key">const</span> booking = <span class="c-key">await</span> appointments.<span class="c-fn">create</span>({
+  patientId: <span class="c-str">"PT-2048"</span>,
+  doctorId: <span class="c-str">"DR-017"</span>,
+  status: <span class="c-str">"confirmed"</span>,
+});
+
+<span class="c-key">await</span> notifications.<span class="c-fn">sendReminder</span>(booking);<span class="code-caret" aria-hidden="true"></span></code></pre>
         </div>
         <div class="terminal-footer">
           <div class="term-status">
-            <span class="status-item"><span class="status-dot-sm"></span> Live demo</span>
-            <span class="status-item">Client: <b>Clinic HMS</b></span>
-            <span class="status-item">Status: <b>Running</b></span>
-            <span class="status-item term-ping"><span class="ping"></span><b id="liveMs">Fast</b></span>
+            <span class="status-item"><span class="status-dot-sm"></span> Code preview</span>
+            <span class="status-item">Example: <b id="termProject">Clinic app</b></span>
+            <span class="status-item">Mode: <b>interactive</b></span>
           </div>
         </div>
         <div class="terminal-glow"></div>
@@ -249,12 +188,12 @@
 <section class="stats">
   <div class="container stats-grid">
     <div class="stat reveal">
-      <b><span data-count="50">0</span>+</b>
+      <b>50+</b>
       <span>Businesses served</span>
       <div class="stat-bar"><i style="--w:92%"></i></div>
     </div>
     <div class="stat reveal" data-delay="80">
-      <b><span data-count="40">0</span>+</b>
+      <b>40+</b>
       <span>Happy clients</span>
       <div class="stat-bar"><i style="--w:84%"></i></div>
     </div>
@@ -267,6 +206,43 @@
       <b>&lt;&nbsp;1<span>h</span></b>
       <span>Reply time</span>
       <div class="stat-bar"><i style="--w:96%"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TEAM ==================== -->
+<section class="section team-section" id="team">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num">// THE DEVELOPERS</span>
+      <h2>Meet the people behind the code.</h2>
+      <p class="section-sub">A small team, hands-on from the first conversation through launch.</p>
+    </header>
+    <div class="team-grid">
+      <article class="team-card">
+        <div class="team-photo-frame">
+          <img class="team-photo" src="uploads/ghayour%20raza.jpg" alt="Syed Ghayour Raza Jaffery" width="1104" height="1142" loading="lazy" decoding="async">
+          <span class="team-photo-tag" aria-hidden="true">&lt;/&gt; DEV</span>
+        </div>
+        <div class="team-info">
+          <span class="team-index">01 <span>/</span> ENGINEERING</span>
+          <h3>Syed Ghayour Raza Jaffery</h3>
+          <p class="team-role"><span></span>Software Developer</p>
+          <a class="team-link" href="https://wa.me/923216167512"><span>WhatsApp</span><b>0321-6167512</b><span class="team-link-arrow">↗</span></a>
+        </div>
+      </article>
+      <article class="team-card">
+        <div class="team-photo-frame">
+          <img class="team-photo team-photo-mubashar" src="uploads/mubashar.jpg" alt="Mubashar Ayub" width="720" height="1280" loading="lazy" decoding="async">
+          <span class="team-photo-tag" aria-hidden="true">&lt;/&gt; DEV</span>
+        </div>
+        <div class="team-info">
+          <span class="team-index">02 <span>/</span> ENGINEERING</span>
+          <h3>Mubashar Ayub</h3>
+          <p class="team-role"><span></span>Software Developer</p>
+          <a class="team-link" href="https://wa.me/923056924169"><span>WhatsApp</span><b>0305-6924169</b><span class="team-link-arrow">↗</span></a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -856,10 +832,10 @@
     <div class="cta-actions">
       <a href="https://wa.me/923216167512?text=Assalam%20o%20Alaikum%2C%20mujhe%20apne%20business%20ke%20liye%20software%20banwana%20hai." target="_blank" class="btn">
         <span class="btn-dot"></span>
-        WhatsApp 0321-6167512
+        WhatsApp Ghayour · 0321-6167512
       </a>
       <a href="https://wa.me/923056924169" target="_blank" class="btn ghost">
-        WhatsApp 0305-6924169
+        WhatsApp Mubashar · 0305-6924169
       </a>
     </div>
   </div>
@@ -888,26 +864,27 @@
 
     <div class="footer-col">
       <h5>Our Services</h5>
-      <a href="#services">Websites & Stores</a>
-      <a href="#services">POS & Billing</a>
-      <a href="#services">Pharmacy & Mart</a>
-      <a href="#services">Distribution Systems</a>
-      <a href="#services">Clinic & Hospital</a>
+      <a href="services.html">Websites & Stores</a>
+      <a href="services.html">POS & Billing</a>
+      <a href="services.html">Pharmacy & Mart</a>
+      <a href="services.html">Distribution Systems</a>
+      <a href="services.html">Clinic & Hospital</a>
     </div>
 
     <div class="footer-col">
       <h5>Company</h5>
-      <a href="#work">Our Work</a>
+      <a href="projects.html">Our Work</a>
+      <a href="#team">Meet the Team</a>
       <a href="#process">How We Work</a>
       <a href="#stack">Technologies</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#contact">Contact Us</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact Us</a>
     </div>
 
     <div class="footer-col">
       <h5>Get in Touch</h5>
-      <a href="https://wa.me/923216167512" target="_blank">📱 0321-6167512</a>
-      <a href="https://wa.me/923056924169" target="_blank">📱 0305-6924169</a>
+      <a href="https://wa.me/923216167512" target="_blank" rel="noopener noreferrer">📱 Ghayour · 0321-6167512</a>
+      <a href="https://wa.me/923056924169" target="_blank" rel="noopener noreferrer">📱 Mubashar · 0305-6924169</a>
       <a href="mailto:info@futuretech.pk">✉️ info@futuretech.pk</a>
       <p style="color:var(--text-3); font-size:0.82rem; margin-top:12px; line-height:1.7;">
         Mon–Sat · 10:00 am – 9:00 pm PKT
@@ -946,12 +923,6 @@
 </button>
 
 <!-- Visitor counter -->
-<div class="visitor-counter" id="visitorCounter">
-  <span class="vc-dot"></span>
-  <span class="vc-num" id="vcNum">0</span>
-  <span class="vc-label">people viewing</span>
-</div>
-
 <script src="script.js"></script>
 </body>
 </html>

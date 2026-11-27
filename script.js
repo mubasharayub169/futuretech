@@ -1,49 +1,17 @@
-/* =========================================================
-   FUTURE TECHNOLOGIES — Interactions v8
-   Client-Friendly · Business-Focused Edition
-   ========================================================= */
 (function () {
   'use strict';
 
-  /* ---------- 0. PRELOADER ---------- */
-  const preloader = document.getElementById('preloader');
-  if (preloader) {
-    setTimeout(() => {
-      preloader.classList.add('done');
-      setTimeout(() => preloader.remove(), 800);
-    }, 3800);
-  }
-
-  /* ---------- 1. NAV + SCROLL PROGRESS + BACK-TOP ---------- */
   const nav = document.getElementById('nav');
-  const progress = document.querySelector('.scroll-progress');
   const backTop = document.getElementById('backTop');
-  const btProgress = document.getElementById('btProgress');
-
-  const onScroll = () => {
-    const y = window.scrollY;
-    if (nav) {
-      if (y > 20) nav.classList.add('scrolled');
-      else nav.classList.remove('scrolled');
-    }
-    if (progress) {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = h > 0 ? (y / h) * 100 : 0;
-      progress.style.width = pct + '%';
-    }
-    if (backTop) {
-      if (y > 600) backTop.classList.add('visible');
-      else backTop.classList.remove('visible');
-    }
-    if (btProgress) {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      const p = h > 0 ? y / h : 0;
-      const dash = 100.53;
-      btProgress.style.strokeDashoffset = String(dash - (dash * p));
-    }
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  if (nav || backTop) {
+    const updateScrollState = () => {
+      const scrollY = window.scrollY;
+      if (nav) nav.classList.toggle('scrolled', scrollY > 20);
+      if (backTop) backTop.classList.toggle('visible', scrollY > 600);
+    };
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    updateScrollState();
+  }
 
   if (backTop) {
     backTop.addEventListener('click', () => {
@@ -51,434 +19,166 @@
     });
   }
 
-  /* ---------- 2. MOBILE MENU ---------- */
-  const toggle = document.getElementById('menuToggle');
-  const links  = document.getElementById('navLinks');
-  if (toggle && links) {
-    toggle.addEventListener('click', () => {
-      toggle.classList.toggle('open');
-      links.classList.toggle('open');
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = menuToggle.classList.toggle('open');
+      navLinks.classList.toggle('open', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
     });
-    links.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        toggle.classList.remove('open');
-        links.classList.remove('open');
-      });
+    navLinks.addEventListener('click', event => {
+      if (!event.target.closest('a')) return;
+      menuToggle.classList.remove('open');
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
     });
   }
 
-  /* ---------- 3. SCROLL REVEAL ---------- */
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const delay = entry.target.dataset.delay || 0;
-          entry.target.style.setProperty('--d', delay + 'ms');
-          entry.target.classList.add('in-view');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
-    reveals.forEach(el => io.observe(el));
-  } else {
-    reveals.forEach(el => el.classList.add('in-view'));
-  }
+  const codeTabs = Array.from(document.querySelectorAll('[data-code-tab]'));
+  const codeBlock = document.querySelector('#liveCode code');
+  if (codeBlock && codeTabs.length) {
+    const codePanel = document.getElementById('liveCode');
+    const lineNumbers = document.createElement('span');
+    lineNumbers.className = 'line-numbers';
+    lineNumbers.setAttribute('aria-hidden', 'true');
+    codePanel.insertBefore(lineNumbers, codeBlock);
 
-  /* ---------- 4. STATS COUNTER ---------- */
-  const counters = document.querySelectorAll('[data-count]');
-  const animateCount = (el) => {
-    const target = parseInt(el.dataset.count, 10);
-    const duration = 1800;
-    const start = performance.now();
-    const tick = (now) => {
-      const p = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 4);
-      el.textContent = Math.floor(eased * target);
-      if (p < 1) requestAnimationFrame(tick);
-      else el.textContent = target;
+    const updateLineNumbers = () => {
+      const lineCount = codeBlock.textContent.split('\n').length;
+      lineNumbers.textContent = Array.from({ length: lineCount }, (_, index) =>
+        String(index + 1).padStart(2, '0')
+      ).join('\n');
     };
-    requestAnimationFrame(tick);
-  };
-  if ('IntersectionObserver' in window && counters.length) {
-    const co = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          animateCount(entry.target);
-          co.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.5 });
-    counters.forEach(el => co.observe(el));
-  }
 
-  /* ---------- 5. SMOOTH SCROLL ---------- */
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', (e) => {
-      const id = a.getAttribute('href');
-      if (id.length < 2) return;
-      const target = document.querySelector(id);
-      if (!target) return;
-      e.preventDefault();
-      const top = target.getBoundingClientRect().top + window.pageYOffset - 70;
-      window.scrollTo({ top, behavior: 'smooth' });
-    });
-  });
+    const examples = {
+      clinic: {
+        title: 'Example build · clinic app',
+        project: 'Clinic app',
+        code: `<span class="c-comment">// src/clinic/appointments.ts</span>
+<span class="c-key">const</span> booking = <span class="c-key">await</span> appointments.<span class="c-fn">create</span>({
+  patientId: <span class="c-str">"PT-2048"</span>,
+  doctorId: <span class="c-str">"DR-017"</span>,
+  status: <span class="c-str">"confirmed"</span>,
+});
 
-  /* ---------- 6. SECTION SPY ---------- */
-  const spyLinks = document.querySelectorAll('.nav-links a[data-spy]');
-  const sections = Array.from(spyLinks).map(a => {
-    const id = a.getAttribute('data-spy');
-    return document.getElementById(id);
-  }).filter(Boolean);
+<span class="c-key">await</span> notifications.<span class="c-fn">sendReminder</span>(booking);<span class="code-caret" aria-hidden="true"></span>`
+      },
+      orders: {
+        title: 'Example build · ordering system',
+        project: 'Orders app',
+        code: `<span class="c-comment">// src/orders/create-order.ts</span>
+<span class="c-key">const</span> order = <span class="c-key">await</span> orders.<span class="c-fn">create</span>({
+  customerId: <span class="c-str">"CUS-1204"</span>,
+  items: cart.<span class="c-fn">getItems</span>(),
+  delivery: <span class="c-str">"scheduled"</span>,
+});
 
-  if (sections.length && 'IntersectionObserver' in window) {
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          spyLinks.forEach(a => a.classList.remove('active'));
-          const active = document.querySelector(`.nav-links a[data-spy="${entry.target.id}"]`);
-          if (active) active.classList.add('active');
-        }
-      });
-    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
-    sections.forEach(s => spy.observe(s));
-  }
+<span class="c-key">await</span> inventory.<span class="c-fn">reserve</span>(order.items);<span class="code-caret" aria-hidden="true"></span>`
+      },
+      api: {
+        title: 'Example build · API endpoint',
+        project: 'Business API',
+        code: `<span class="c-comment">// src/api/reports/route.ts</span>
+<span class="c-key">export async function</span> <span class="c-fn">GET</span>(request) {
+  <span class="c-key">const</span> range = request.url.<span class="c-fn">searchParams</span>;
+  <span class="c-key">const</span> report = <span class="c-key">await</span> analytics
+    .<span class="c-fn">salesSummary</span>(range);
 
-  /* ---------- 7. CUSTOM CURSOR ---------- */
-  const dot = document.querySelector('.cursor-dot');
-  const ring = document.querySelector('.cursor-ring');
-  const isFine = window.matchMedia('(pointer: fine)').matches;
-
-  if (dot && ring && isFine) {
-    dot.style.display = 'block';
-    ring.style.display = 'block';
-
-    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
-    let rx = mx, ry = my;
-
-    document.addEventListener('mousemove', (e) => {
-      mx = e.clientX;
-      my = e.clientY;
-      dot.style.left = mx + 'px';
-      dot.style.top = my + 'px';
-    });
-
-    const ringLoop = () => {
-      rx += (mx - rx) * 0.18;
-      ry += (my - ry) * 0.18;
-      ring.style.left = rx + 'px';
-      ring.style.top = ry + 'px';
-      requestAnimationFrame(ringLoop);
+  <span class="c-key">return</span> Response.<span class="c-fn">json</span>(report);
+}<span class="code-caret" aria-hidden="true"></span>`
+      }
     };
-    requestAnimationFrame(ringLoop);
+    const title = document.getElementById('termTitle');
+    const project = document.getElementById('termProject');
 
-    const hoverables = 'a, button, .btn, .work-card, .service, .price-card, .stack-category, .step, .trust-item, input, [role="button"]';
-    document.addEventListener('mouseover', (e) => {
-      if (e.target.closest(hoverables)) document.body.classList.add('cursor-hover');
-    });
-    document.addEventListener('mouseout', (e) => {
-      if (e.target.closest(hoverables)) document.body.classList.remove('cursor-hover');
-    });
-
-    document.addEventListener('mousedown', () => document.body.classList.add('cursor-click'));
-    document.addEventListener('mouseup', () => document.body.classList.remove('cursor-click'));
-  }
-
-  /* ---------- 8. PARALLAX ORBS ---------- */
-  const orbs = document.querySelectorAll('.orb');
-  if (orbs.length && isFine) {
-    let ticking = false;
-    document.addEventListener('mousemove', (e) => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const x = (e.clientX / window.innerWidth - 0.5) * 2;
-        const y = (e.clientY / window.innerHeight - 0.5) * 2;
-        orbs.forEach((orb, i) => {
-          const depth = (i + 1) * 14;
-          orb.style.marginLeft = (x * depth) + 'px';
-          orb.style.marginTop = (y * depth) + 'px';
+    codeTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const example = examples[tab.dataset.codeTab];
+        if (!example) return;
+        codeTabs.forEach(item => {
+          const selected = item === tab;
+          item.classList.toggle('active', selected);
+          item.setAttribute('aria-selected', String(selected));
+          item.tabIndex = selected ? 0 : -1;
         });
-        ticking = false;
+        codeBlock.innerHTML = example.code;
+        codePanel.setAttribute('aria-labelledby', tab.id);
+        updateLineNumbers();
+        if (title) title.textContent = example.title;
+        if (project) project.textContent = example.project;
+      });
+      tab.addEventListener('keydown', event => {
+        const index = codeTabs.indexOf(tab);
+        let nextIndex;
+        if (event.key === 'ArrowRight') nextIndex = (index + 1) % codeTabs.length;
+        else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + codeTabs.length) % codeTabs.length;
+        else if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = codeTabs.length - 1;
+        if (nextIndex === undefined) return;
+        event.preventDefault();
+        codeTabs[nextIndex].focus();
+        codeTabs[nextIndex].click();
       });
     });
+    updateLineNumbers();
   }
 
-  /* ---------- 9. LIVE PROJECT PREVIEW (Client-Friendly Terminal) ---------- */
-  const codeEl = document.querySelector('#liveCode code');
-  if (codeEl) {
-    const lines = [
-      { html: `<span class="c-comment">// Live Project Preview</span>` },
-      { html: `` },
-      { html: `<span class="c-key">Client:</span>  <span class="c-str">City Clinic — Lahore</span>` },
-      { html: `<span class="c-key">Project:</span> <span class="c-str">Hospital Management System</span>` },
-      { html: `<span class="c-key">Status:</span>  <span class="c-fn">Running Smoothly ✓</span>` },
-      { html: `` },
-      { html: `<span class="c-key">Today's Activity:</span>` },
-      { html: `  <span class="c-var">Appointments:</span>  <span class="c-num">34</span>` },
-      { html: `  <span class="c-var">New Patients:</span>  <span class="c-num">12</span>` },
-      { html: `  <span class="c-var">Revenue:</span>       <span class="c-str">Rs. 185,400</span>` },
-      { html: `  <span class="c-var">Errors:</span>        <span class="c-fn">0</span>` },
-      { html: `` },
-      { html: `<span class="c-comment">// everything working as expected</span>` }
-    ];
+  const projectGrid = document.getElementById('projectGrid');
+  if (projectGrid) {
+    const cards = Array.from(projectGrid.querySelectorAll('.work-card'));
+    const search = document.getElementById('projectSearch');
+    const count = document.getElementById('projectCount');
+    const empty = document.getElementById('projectEmpty');
+    const filters = Array.from(document.querySelectorAll('[data-filter]'));
+    let activeFilter = 'all';
 
-    let currentLine = 0;
-    const stripTags = (html) => {
-      const tmp = document.createElement('div');
-      tmp.innerHTML = html;
-      return tmp.textContent || '';
+    const updateProjects = () => {
+      const query = search ? search.value.trim().toLowerCase() : '';
+      let visible = 0;
+      cards.forEach(card => {
+        const matchesFilter = activeFilter === 'all' || card.dataset.category === activeFilter;
+        const matchesSearch = !query || card.textContent.toLowerCase().includes(query);
+        card.hidden = !(matchesFilter && matchesSearch);
+        if (!card.hidden) visible++;
+      });
+      if (count) count.textContent = `Showing ${visible} project${visible === 1 ? '' : 's'}`;
+      if (empty) empty.hidden = visible > 0;
     };
 
-    const typeLine = () => {
-      if (currentLine >= lines.length) {
-        setTimeout(() => {
-          codeEl.innerHTML = '';
-          currentLine = 0;
-          setTimeout(typeLine, 400);
-        }, 5000);
-        return;
-      }
-      const lineHtml = lines[currentLine];
-      const stripped = stripTags(lineHtml);
-
-      if (stripped.length === 0) {
-        const div = document.createElement('div');
-        div.innerHTML = '&nbsp;';
-        codeEl.appendChild(div);
-        currentLine++;
-        setTimeout(typeLine, 60);
-        return;
-      }
-
-      const lineEl = document.createElement('div');
-      lineEl.innerHTML = lineHtml;
-      codeEl.appendChild(lineEl);
-
-      const charCount = stripped.length;
-      let shown = 0;
-      lineEl.style.clipPath = 'inset(0 100% 0 0)';
-
-      const tick = () => {
-        shown++;
-        const pct = (shown / charCount) * 100;
-        lineEl.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
-        if (shown < charCount) {
-          setTimeout(tick, 16);
-        } else {
-          lineEl.style.clipPath = 'inset(0 0 0 0)';
-          currentLine++;
-          setTimeout(typeLine, 130);
-        }
-      };
-      setTimeout(tick, 20);
-    };
-    setTimeout(typeLine, 800);
-  }
-
-  /* ---------- 10. LIVE CLOCK (No longer displayed but kept for compat) ---------- */
-  const clock = document.getElementById('liveClock');
-  if (clock) {
-    const update = () => {
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      const ss = String(now.getSeconds()).padStart(2, '0');
-      clock.textContent = `${hh}:${mm}:${ss}`;
-    };
-    update();
-    setInterval(update, 1000);
-  }
-
-  /* ---------- 11. STATUS INDICATOR (Simple swap for client view) ---------- */
-  const ms = document.getElementById('liveMs');
-  if (ms) {
-    const labels = ['Fast', 'Quick', 'Online', 'Active'];
-    let i = 0;
-    setInterval(() => {
-      i = (i + 1) % labels.length;
-      ms.textContent = labels[i];
-    }, 3500);
-  }
-
-  /* ---------- 12. DEPLOY ID (No longer needed but kept for compat) ---------- */
-  const deploy = document.getElementById('deployId');
-  if (deploy) {
-    // Client-friendly: show a simple "Online" indicator instead of hash
-    deploy.textContent = 'Online';
-  }
-
-  /* ---------- 13. WORD ROTATE ---------- */
-  const wordRotate = document.getElementById('wordRotate');
-  if (wordRotate) {
-    const words = ['grows', 'powers', 'scales', 'simplifies'];
-    let idx = 0;
-    wordRotate.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
-    wordRotate.style.display = 'inline-block';
-    setInterval(() => {
-      idx = (idx + 1) % words.length;
-      wordRotate.style.opacity = '0';
-      wordRotate.style.transform = 'translateY(-6px)';
-      setTimeout(() => {
-        wordRotate.textContent = words[idx];
-        wordRotate.style.opacity = '1';
-        wordRotate.style.transform = 'translateY(0)';
-      }, 200);
-    }, 2800);
-  }
-
-  /* ---------- 14. UPTIME (kept for compat) ---------- */
-  const uptime = document.getElementById('uptime');
-  if (uptime) {
-    // Hidden on new layout but if still referenced, show plain value
-    uptime.textContent = '100%';
-  }
-
-  /* ---------- 15. SERVICE SPOTLIGHT ---------- */
-  document.querySelectorAll('.service').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      card.style.setProperty('--mx', x + '%');
-      card.style.setProperty('--my', y + '%');
-    });
-  });
-
-  /* ---------- 16. CMD PALETTE ---------- */
-  const cmdPalette = document.getElementById('cmdPalette');
-  const cmdHint = document.getElementById('cmdHint');
-  const cmdInput = document.getElementById('cmdInput');
-  const cmdList = document.getElementById('cmdList');
-  const cmdItems = cmdList ? Array.from(cmdList.querySelectorAll('li')) : [];
-  let cmdIdx = 0;
-
-  const openCmd = () => {
-    if (!cmdPalette) return;
-    cmdPalette.classList.add('open');
-    if (cmdHint) cmdHint.style.opacity = '0';
-    document.body.style.overflow = 'hidden';
-    if (cmdInput) cmdInput.focus();
-    setCmdActive(0);
-  };
-  const closeCmd = () => {
-    if (!cmdPalette) return;
-    cmdPalette.classList.remove('open');
-    if (cmdHint) cmdHint.style.opacity = '1';
-    document.body.style.overflow = '';
-  };
-  const setCmdActive = (i) => {
-    cmdIdx = Math.max(0, Math.min(i, cmdItems.length - 1));
-    cmdItems.forEach((el, idx) => el.classList.toggle('active', idx === cmdIdx));
-  };
-  const runCmdItem = (el) => {
-    if (!el) return;
-    const goto = el.dataset.goto;
-    const href = el.dataset.href;
-    if (goto) {
-      const target = document.querySelector(goto);
-      if (target) {
-        closeCmd();
-        setTimeout(() => {
-          const top = target.getBoundingClientRect().top + window.pageYOffset - 70;
-          window.scrollTo({ top, behavior: 'smooth' });
-        }, 120);
-      }
-    } else if (href) {
-      window.open(href, '_blank');
-      closeCmd();
-    }
-  };
-
-  document.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      if (cmdPalette && cmdPalette.classList.contains('open')) closeCmd();
-      else openCmd();
-    }
-    if (!cmdPalette || !cmdPalette.classList.contains('open')) return;
-    if (e.key === 'Escape') closeCmd();
-    if (e.key === 'ArrowDown') { e.preventDefault(); setCmdActive(cmdIdx + 1); }
-    if (e.key === 'ArrowUp')   { e.preventDefault(); setCmdActive(cmdIdx - 1); }
-    if (e.key === 'Enter')     { e.preventDefault(); runCmdItem(cmdItems[cmdIdx]); }
-  });
-
-  cmdItems.forEach((el) => {
-    el.addEventListener('mouseenter', () => {
-      setCmdActive(cmdItems.indexOf(el));
-    });
-    el.addEventListener('click', () => runCmdItem(el));
-  });
-  document.querySelectorAll('[data-close-cmd]').forEach(el => {
-    el.addEventListener('click', closeCmd);
-  });
-
-  /* ---------- 17. CONFETTI BURST ---------- */
-  const confettiBtn = document.getElementById('confettiBtn');
-  if (confettiBtn) {
-    confettiBtn.addEventListener('click', (e) => {
-      const colors = ['#3b82f6', '#60a5fa', '#93c5fd', '#06b6d4', '#22d3ee'];
-      const rect = confettiBtn.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      for (let i = 0; i < 40; i++) {
-        const span = document.createElement('span');
-        span.className = 'confetti';
-        span.style.left = cx + 'px';
-        span.style.top = cy + 'px';
-        span.style.background = colors[Math.floor(Math.random() * colors.length)];
-        span.style.animationDuration = (1.4 + Math.random() * 1.2) + 's';
-        span.style.animationDelay = (Math.random() * 0.15) + 's';
-        const angle = (Math.random() * Math.PI * 2);
-        const dist = 60 + Math.random() * 200;
-        span.animate([
-          { transform: `translate(0, 0) rotate(0deg)` },
-          { transform: `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist - 100}px) rotate(${Math.random() * 720}deg)` },
-          { transform: `translate(${Math.cos(angle) * dist * 1.4}px, 100vh) rotate(${Math.random() * 1080}deg)`, opacity: 0 }
-        ], {
-          duration: 1800 + Math.random() * 900,
-          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-          fill: 'forwards'
+    filters.forEach(button => {
+      button.addEventListener('click', () => {
+        activeFilter = button.dataset.filter;
+        filters.forEach(filter => {
+          const selected = filter === button;
+          filter.classList.toggle('active', selected);
+          filter.setAttribute('aria-pressed', String(selected));
         });
-        document.body.appendChild(span);
-        setTimeout(() => span.remove(), 3000);
-      }
+        updateProjects();
+      });
+    });
+    if (search) search.addEventListener('input', updateProjects);
+    updateProjects();
+  }
+
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    const packageName = new URLSearchParams(window.location.search).get('package');
+    const details = document.getElementById('contactMessage');
+    if (packageName && details) details.value = `I'm interested in the ${packageName} package.`;
+
+    contactForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(contactForm);
+      const message = [
+        'Assalam o Alaikum, I would like to discuss a project.',
+        `Name: ${data.get('name')}`,
+        `Business: ${data.get('business') || 'Not provided'}`,
+        `Phone: ${data.get('phone')}`,
+        `Service: ${data.get('service')}`,
+        `Project details: ${data.get('message') || 'Not provided'}`
+      ].join('\n');
+      window.location.assign(`https://wa.me/923216167512?text=${encodeURIComponent(message)}`);
     });
   }
-
-  /* ---------- 18. VISITOR COUNTER ---------- */
-  const vcNum = document.getElementById('vcNum');
-  const visitorCounter = document.getElementById('visitorCounter');
-  if (vcNum && visitorCounter) {
-    let count = 12 + Math.floor(Math.random() * 8);
-    const update = () => {
-      vcNum.textContent = count;
-      vcNum.classList.add('pop');
-      setTimeout(() => vcNum.classList.remove('pop'), 300);
-    };
-    update();
-    setInterval(() => {
-      const drift = Math.floor(Math.random() * 5) - 2;
-      count = Math.max(6, Math.min(45, count + drift + (Math.random() < 0.3 ? 1 : 0)));
-      update();
-    }, 3400);
-  }
-
-  /* ---------- 19. KONAMI EASTER EGG (type "future") ---------- */
-  let seq = [];
-  document.addEventListener('keydown', (e) => {
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-    seq.push(e.key.toLowerCase());
-    seq = seq.slice(-6);
-    if (seq.join('') === 'future') {
-      const flash = document.createElement('div');
-      flash.style.cssText = 'position:fixed;inset:0;background:radial-gradient(circle,rgba(59,130,246,0.35),transparent 70%);z-index:99998;pointer-events:none;opacity:0;transition:opacity 0.3s;';
-      document.body.appendChild(flash);
-      requestAnimationFrame(() => flash.style.opacity = '1');
-      setTimeout(() => { flash.style.opacity = '0'; setTimeout(() => flash.remove(), 400); }, 500);
-      seq = [];
-    }
-  });
-
 })();

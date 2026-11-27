@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse business software projects from Future Technologies, including POS, pharmacy, healthcare and distribution systems.">
+  <title>Our Work — Future Technologies</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav" id="nav">
+  <div class="nav-inner container">
+    <a href="index.html" class="brand"><span class="brand-mark">FT<span class="brand-pulse"></span></span><span class="brand-text">Future <span>Technologies</span><small>Software that grows your business</small></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html"><span class="nav-num">00</span>Home</a></li>
+      <li><a href="services.html"><span class="nav-num">01</span>Services</a></li>
+      <li><a href="projects.html" class="active"><span class="nav-num">02</span>Our Work</a></li>
+      <li><a href="pricing.html"><span class="nav-num">03</span>Pricing</a></li>
+    </ul>
+    <a href="contact.html" class="btn btn-sm nav-cta"><span class="btn-dot"></span>Get a Free Quote</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</nav>
+<main>
+  <header class="page-hero">
+    <div class="container">
+      <span class="eyebrow"><span class="pulse"></span>Built for real business workflows</span>
+      <h1>Work that makes <em>work easier.</em></h1>
+      <p>A few examples of the business systems we build. Filter by industry or search for a solution.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container">
+      <div class="project-tools">
+        <label class="project-search"><span aria-hidden="true">⌕</span><input type="search" id="projectSearch" placeholder="Search projects..." aria-label="Search projects"></label>
+        <div class="filter-bar" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="retail" aria-pressed="false">Retail</button>
+          <button class="filter-btn" type="button" data-filter="healthcare" aria-pressed="false">Healthcare</button>
+          <button class="filter-btn" type="button" data-filter="operations" aria-pressed="false">Operations</button>
+        </div>
+      </div>
+      <p class="project-count" id="projectCount" aria-live="polite"></p>
+      <div class="work-grid project-grid" id="projectGrid">
+        <a href="https://wa.me/923216167512?text=Hi%2C%20I%27d%20like%20to%20see%20a%20distribution%20system%20demo" target="_blank" rel="noopener noreferrer" class="work-card reveal" data-category="operations">
+          <div class="work-preview" data-preview="dashboard"><span class="wp-dot"></span><span class="wp-dot"></span><span class="wp-dot"></span><div class="wp-chart"><i style="--h:40%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:78%"></i><i style="--h:66%"></i><i style="--h:88%"></i></div></div>
+          <div class="work-head"><span class="work-tag">Operations</span><span class="work-year">2025</span></div><h3>Distribution Management</h3><p>Stock, orders, routes, salesmen and payment tracking in one system.</p><div class="work-stack"><span>React</span><span>Node.js</span><span>PostgreSQL</span></div><span class="work-link">Ask about a demo <span class="arrow">→</span></span>
+        </a>
+        <a href="https://wa.me/923216167512?text=Hi%2C%20I%27d%20like%20to%20see%20a%20pharmacy%20software%20demo" target="_blank" rel="noopener noreferrer" class="work-card reveal" data-delay="80" data-category="retail">
+          <div class="work-preview" data-preview="list"><span class="wp-dot"></span><span class="wp-dot"></span><span class="wp-dot"></span><div class="wp-list"><i></i><i></i><i></i><i></i></div></div>
+          <div class="work-head"><span class="work-tag">Retail</span><span class="work-year">2025</span></div><h3>Pharmacy Software</h3><p>Billing, batch and expiry tracking, stock alerts and supplier ledger.</p><div class="work-stack"><span>Next.js</span><span>MySQL</span><span>AWS</span></div><span class="work-link">Ask about a demo <span class="arrow">→</span></span>
+        </a>
+        <a href="https://wa.me/923216167512?text=Hi%2C%20I%27d%20like%20to%20see%20a%20clinic%20management%20demo" target="_blank" rel="noopener noreferrer" class="work-card reveal" data-delay="160" data-category="healthcare">
+          <div class="work-preview" data-preview="dashboard"><span class="wp-dot"></span><span class="wp-dot"></span><span class="wp-dot"></span><div class="wp-chart"><i style="--h:55%"></i><i style="--h:72%"></i><i style="--h:38%"></i><i style="--h:88%"></i><i style="--h:46%"></i><i style="--h:70%"></i></div></div>
+          <div class="work-head"><span class="work-tag">Healthcare</span><span class="work-year">2024</span></div><h3>Clinic Management System</h3><p>Patient records, appointments, billing and doctor dashboards.</p><div class="work-stack"><span>Laravel</span><span>MySQL</span></div><span class="work-link">Ask about a demo <span class="arrow">→</span></span>
+        </a>
+        <a href="https://wa.me/923216167512?text=Hi%2C%20I%27d%20like%20to%20see%20a%20retail%20POS%20demo" target="_blank" rel="noopener noreferrer" class="work-card reveal" data-category="retail">
+          <div class="work-preview" data-preview="pos"><span class="wp-dot"></span><span class="wp-dot"></span><span class="wp-dot"></span><div class="wp-pos"><i></i><i></i><i></i><i></i></div></div>
+          <div class="work-head"><span class="work-tag">Retail</span><span class="work-year">2024</span></div><h3>Retail POS System</h3><p>Fast billing, product management and daily sales reports.</p><div class="work-stack"><span>React</span><span>Node.js</span><span>Firebase</span></div><span class="work-link">Ask about a demo <span class="arrow">→</span></span>
+        </a>
+        <a href="https://wa.me/923216167512?text=Hi%2C%20I%27d%20like%20to%20discuss%20a%20wholesaler%20inventory%20app" target="_blank" rel="noopener noreferrer" class="work-card reveal" data-delay="80" data-category="operations">
+          <div class="work-preview" data-preview="list"><span class="wp-dot"></span><span class="wp-dot"></span><span class="wp-dot"></span><div class="wp-list"><i></i><i></i><i></i></div></div>
+          <div class="work-head"><span class="work-tag">Operations</span><span class="work-year">2024</span></div><h3>Wholesale Inventory App</h3><p>Stock tracking, order booking and a clear payment ledger.</p><div class="work-stack"><span>Flutter</span><span>Node.js</span><span>MongoDB</span></div><span class="work-link">Ask about a demo <span class="arrow">→</span></span>
+        </a>
+        <a href="https://wa.me/923216167512?text=Hi%2C%20I%27d%20like%20to%20discuss%20an%20online%20store" target="_blank" rel="noopener noreferrer" class="work-card reveal" data-delay="160" data-category="retail">
+          <div class="work-preview" data-preview="grid"><span class="wp-dot"></span><span class="wp-dot"></span><span class="wp-dot"></span><div class="wp-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="work-head"><span class="work-tag">Retail</span><span class="work-year">2024</span></div><h3>E-commerce Store</h3><p>A full online store with product management and a simple admin panel.</p><div class="work-stack"><span>Next.js</span><span>PostgreSQL</span></div><span class="work-link">Discuss a similar build <span class="arrow">→</span></span>
+        </a>
+      </div>
+      <p class="empty-state" id="projectEmpty" hidden>No projects match that search. Try another term or category.</p>
+    </div>
+  </section>
+  <section class="page-cta"><div class="container page-cta-inner reveal"><div><span class="section-num">Have a similar challenge?</span><h2>Let's build a better workflow.</h2><p>Tell us what your team needs and we can plan a solution together.</p></div><a href="contact.html" class="btn">Start a conversation <span class="arrow">→</span></a></div></section>
+</main>
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand"><a href="index.html" class="brand"><span class="brand-mark">FT</span><span class="brand-text">Future <span>Technologies</span><small>Software that grows your business</small></span></a><p class="footer-tag">Reliable, affordable software for Pakistani businesses.</p></div>
+    <div class="footer-col"><h5>Explore</h5><a href="services.html">Services</a><a href="projects.html">Our Work</a><a href="pricing.html">Pricing</a></div>
+    <div class="footer-col"><h5>Get in Touch</h5><a href="https://wa.me/923216167512">Ghayour · 0321-6167512</a><a href="https://wa.me/923056924169">Mubashar · 0305-6924169</a><a href="mailto:info@futuretech.pk">info@futuretech.pk</a><a href="contact.html">Contact us</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 Future Technologies. All rights reserved.</span><span class="footer-note"><span class="status-dot"></span> We're online — ready to help</span></div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
